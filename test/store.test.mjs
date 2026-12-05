@@ -107,4 +107,24 @@ describe('AC-2: Kill list storage and seeding', () => {
     const after = await loadKillList(storage);
     assert.deepEqual(after.rules, initial.rules);
   });
+
+  it('deduplicates rules case-insensitively on addRule and updateRule', async () => {
+    const storage = createMemoryStorage({
+      [STORAGE_KEY]: {
+        schemaVersion: 1,
+        initialized: true,
+        rules: [
+          { id: 'r1', pattern: 'WWW.Google.COM', createdAt: 1 },
+          { id: 'r2', pattern: 'docs.google.com', createdAt: 2 },
+        ],
+      },
+    });
+
+    const afterAdd = await addRule('  www.google.com ', storage);
+    assert.equal(afterAdd.rules.length, 2);
+
+    const afterUpdate = await updateRule('r2', '  www.google.com ', storage);
+    assert.equal(afterUpdate.rules.length, 1);
+    assert.equal(afterUpdate.rules[0].id, 'r1');
+  });
 });

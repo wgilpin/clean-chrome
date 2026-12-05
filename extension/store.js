@@ -113,7 +113,7 @@ export async function addRule(rawPattern, storage = getDefaultStorage()) {
   const pattern = requireValidPattern(rawPattern);
 
   const state = await loadKillList(storage);
-  if (state.rules.some((rule) => rule.pattern === pattern)) {
+  if (state.rules.some((rule) => rule.pattern.toLowerCase() === pattern)) {
     return state;
   }
 
@@ -143,9 +143,12 @@ export async function updateRule(id, rawPattern, storage = getDefaultStorage()) 
     throw new Error(`Rule not found: ${id}`);
   }
 
-  const rules = state.rules.map((rule) =>
-    rule.id === id ? { ...rule, pattern } : rule,
+  const duplicateExists = state.rules.some(
+    (rule) => rule.id !== id && rule.pattern.toLowerCase() === pattern,
   );
+  const rules = duplicateExists
+    ? state.rules.filter((rule) => rule.id !== id)
+    : state.rules.map((rule) => (rule.id === id ? { ...rule, pattern } : rule));
   return saveKillList({ ...state, rules }, storage);
 }
 

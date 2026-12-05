@@ -37,3 +37,71 @@ From the popup on any HTTP/HTTPS tab, the user sees a primary quick action namin
 
 - Deduplicate rules case-insensitively on add/edit/quick-kill so clicking "Add `docs.google.com` & close all" when `docs.google.com` is already saved still closes all matching tabs without creating duplicate rule entries.
 - Strip leading/trailing whitespace and optional `http://`/`https://`? Keep validation strict or normalize cleanly—follow `matcher.js` validation rules from Epic 01 consistently.
+
+---
+
+## Build note — 2026-12-05
+
+**Result:** green
+
+### Tasks done
+
+- Added case-insensitive rule deduplication to `addRule` and `updateRule` in `extension/store.js`.
+- Added active-tab exact-host detection (`extractActiveHost`), "Add `<host>` & close all" quick-kill (`quickKillActiveHost`), and non-web-page disabled state in `extension/popup.js`, `extension/popup.html`, and `extension/popup.css`.
+- Added the inline rules editor (view, add, inline edit/save/cancel, guardrail inline error display, and immediate sweep preview refresh) in `extension/popup.js`, `extension/popup.html`, and `extension/popup.css`.
+- Added rule deletion (`deleteRule`) with immediate `chrome.storage.local` persistence, non-resurrection on reload, and preview refresh.
+
+### Tests added
+
+- `test/store.test.mjs`:
+  - `deduplicates rules case-insensitively on addRule and updateRule`
+- `test/popup.test.mjs`:
+  - `AC-1: saves exact active host, closes all non-pinned matching tabs, leaves pinned untouched, and refreshes preview`
+  - `AC-2: disables quick-kill with a clear non-web-page label on chrome:// and about:blank and cannot add a rule`
+  - `adds *.telegraph.co.uk via rules form, refreshes preview immediately, and shows inline error without saving on unsafe patterns`
+  - `edits an existing rule inline, refreshes preview immediately, and rejects unsafe edits inline without saving`
+  - `removes a deleted rule including www.google.com immediately, updates preview, and does not resurrect on reload`
+
+### Suite result
+
+`node --test` -> `tests 20 | suites 8 | pass 20 | fail 0 | cancelled 0 | skipped 0 | todo 0`
+
+### Deviations from the plan
+
+- Kept `validatePattern` strict (rejecting `http://`/`https://` schemes with an inline error) rather than auto-stripping schemes, preserving Epic 01 `test/matcher.test.mjs` behavior as suggested in the epic notes.
+- Updated `extension/popup.css` `.preview-section` `max-height` from `360px` to `220px` and `body` `max-height` from `520px` to `580px` so the quick-kill button, preview list, and inline rules editor fit together inside Chrome's popup viewport.
+
+### Follow-ups
+
+- Manual Chrome walkthrough (`DC-7` in `test-plan.md`) in a live browser session.
+
+### Tooling / Invariant candidates
+
+None.
+
+---
+
+## Review — 2026-12-05
+
+**Verdict:** pass
+
+### Acceptance criteria
+
+| AC | Met | Proved by |
+|---|---|---|
+| AC-1 | yes | `test/popup.test.mjs` (`AC-1: saves exact active host, closes all non-pinned matching tabs, leaves pinned untouched, and refreshes preview`) |
+| AC-2 | yes | `test/popup.test.mjs` (`AC-2: disables quick-kill with a clear non-web-page label on chrome:// and about:blank and cannot add a rule`) |
+| AC-3 | yes | `test/popup.test.mjs` (`adds *.telegraph.co.uk via rules form, refreshes preview immediately, and shows inline error without saving on unsafe patterns`, `edits an existing rule inline, refreshes preview immediately, and rejects unsafe edits inline without saving`) |
+| AC-4 | yes | `test/popup.test.mjs` (`removes a deleted rule including www.google.com immediately, updates preview, and does not resurrect on reload`) |
+
+### Drift
+
+None.
+
+### Findings
+
+None.
+
+### Follow-ups
+
+None.
