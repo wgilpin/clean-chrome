@@ -13,6 +13,12 @@
         <p id="status-message" class="status-message" aria-live="polite"></p>
       </header>
 
+      <section aria-label="Quick kill" class="quick-kill-section">
+        <button id="quick-kill-btn" type="button" class="quick-kill-btn" disabled>
+          Unavailable on non-web page
+        </button>
+      </section>
+
       <section aria-label="Sweep preview" class="preview-section">
         <p id="empty-state" class="empty-state" hidden>
           No matching tabs in this window.
@@ -25,6 +31,25 @@
           Close 0 tabs
         </button>
       </footer>
+
+      <section aria-label="Kill list rules" class="rules-section">
+        <div class="rules-header">
+          <h2 class="section-title">Rules</h2>
+        </div>
+        <form id="add-rule-form" class="add-rule-form" novalidate>
+          <input
+            id="rule-input"
+            type="text"
+            class="rule-input"
+            placeholder="e.g. *.telegraph.co.uk or site.com/path/*"
+            aria-label="Add rule pattern"
+          />
+          <button id="add-rule-btn" type="submit" class="secondary-btn">Add</button>
+        </form>
+        <p id="rule-error" class="rule-error" role="alert" aria-live="polite" hidden></p>
+        <p id="rules-empty-state" class="empty-state" hidden>No rules configured.</p>
+        <ul id="rule-list" class="rule-list"></ul>
+      </section>
     </main>
 
     <script type="module" src="popup.js"></script>
