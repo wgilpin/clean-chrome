@@ -22,7 +22,7 @@ Updated: 2026-12-05
 ## Phases
 
 - [ ] 01-clean-chrome — in progress
-  - [ ] epic-01-sweep-core — pending
+  - [x] epic-01-sweep-core — reviewed 2026-12-05
   - [ ] epic-02-rules-and-kill — pending
 
 ## Notes for a fresh session

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clean Chrome</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup-header">
+        <h1 class="popup-title">Clean Chrome</h1>
+        <p id="status-message" class="status-message" aria-live="polite"></p>
+      </header>
+
+      <section aria-label="Sweep preview" class="preview-section">
+        <p id="empty-state" class="empty-state" hidden>
+          No matching tabs in this window.
+        </p>
+        <ul id="tab-list" class="tab-list"></ul>
+      </section>
+
+      <footer class="popup-footer">
+        <button id="close-btn" type="button" class="primary-btn" disabled>
+          Close 0 tabs
+        </button>
+      </footer>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
